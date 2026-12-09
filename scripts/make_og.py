@@ -101,8 +101,8 @@ def og_card() -> None:
         d.rounded_rectangle([x, y, x + 10, y + 10], radius=2, fill=(207, 220, 210))
     d.rounded_rectangle([89, 79, 99, 89], radius=2, fill=(196, 92, 58))
     d.rounded_rectangle([104, 94, 114, 104], radius=2, fill=(63, 122, 102))
-    d.text((136, 58), "Metafit", font=serif_b(40), fill=INK)
-    d.text((138, 104), "이관 목록 규격 판정 · transfer list schema", font=sans(19), fill=MUT)
+    d.text((136, 50), "Metafit", font=serif_b(40), fill=INK)
+    d.text((138, 106), "이관 목록 규격 판정 · transfer list schema", font=sans(17), fill=MUT)
 
     d.text((64, 168), "이관 목록이", font=serif_b(54), fill=INK)
     d.text((64, 236), "규격에 맞는가", font=serif_b(54), fill=INK)

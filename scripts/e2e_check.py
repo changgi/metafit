@@ -173,6 +173,8 @@ def main() -> int:
         en.wait_for_function("document.querySelector('#score').textContent.trim() === '100.0'", timeout=15000)
         en.wait_for_selector("#findings .finding--empty", timeout=10000)
         check("영문 규격 목록 100.0", en.inner_text("#score") == "100.0", en.inner_text("#score"))
+        en.click("#sample-busy-2")
+        en.wait_for_timeout(600)
         if shots:
             en.screenshot(path=str(shots / "metafit-06-en-1920.png"), full_page=True)
         en.close()
