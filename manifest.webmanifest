@@ -1,0 +1,14 @@
+{
+  "name": "Metafit — 이관 목록 규격 판정",
+  "short_name": "Metafit",
+  "description": "이관할 기록물 목록의 메타데이터를 여덟 신호로 점검해 문제 레코드를 행 번호와 함께 가려냅니다.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f5f2e9",
+  "theme_color": "#22304d",
+  "lang": "ko",
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

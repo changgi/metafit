@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Metafit — 이관 목록이 규격에 맞나</title>
+<meta name="description" content="이관할 기록물 목록(메타데이터 CSV)을 붙여넣으면 필수 요소·식별번호·생산일자·제목·공개사유·보존기간·언어·중복을 여덟 신호로 점검하고, 문제 레코드를 행 번호와 함께 남깁니다. 목록은 브라우저를 떠나지 않습니다.">
+<link rel="canonical" href="https://changgi.github.io/metafit/">
+<meta name="theme-color" content="#f4f1e8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Metafit">
+<meta property="og:title" content="이관 목록이 규격에 맞나">
+<meta property="og:description" content="메타데이터 여덟 신호 — 필수 요소·식별번호·날짜·제목·공개사유·보존기간·언어·중복. 목록은 전송되지 않습니다.">
+<meta property="og:url" content="https://changgi.github.io/metafit/">
+<meta property="og:image" content="https://changgi.github.io/metafit/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Metafit 화면 — 이관 목록의 여덟 신호 격자와 판정 점수">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Metafit — 이관 목록이 규격에 맞나">
+<meta name="twitter:description" content="이관 목록의 여덟 신호를 행 번호와 함께. 브라우저 안에서만.">
+<meta name="twitter:image" content="https://changgi.github.io/metafit/og.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="assets/app.css" as="style">
+<link rel="stylesheet" href="assets/app.css">
+<script src="i18n.js" data-base="ko" data-slot=".topbar__inner" data-ink="dark" defer></script>
+<style>
+  :focus-visible { outline: 2px solid #8a4b1f; outline-offset: 2px; }
+  a, button, input, select, textarea, summary, [role="button"] { touch-action: manipulation; }
+  html { overflow-x: clip; }
+</style>
+<script id="lang-boot">
+/* 언어를 첫 페인트 전에 정한다 — ?lang → localStorage → 시간대·브라우저 언어. */
+(function () {
+  try {
+    var p = new URLSearchParams(location.search).get('lang');
+    var s = null;
+    try { s = localStorage.getItem('i18n-lang'); } catch (e) {}
+    var l = (p === 'en' || p === 'ko') ? p : (s === 'en' || s === 'ko') ? s :
+      ((Intl.DateTimeFormat().resolvedOptions().timeZone === 'Asia/Seoul' ||
+        String(navigator.language || '').toLowerCase().indexOf('ko') === 0) ? 'ko' : 'en');
+    document.documentElement.lang = l;
+    document.documentElement.setAttribute('data-lang', l);
+    document.documentElement.setAttribute('data-i18n-source', (p === 'en' || p === 'ko') ? 'url' : (s ? 'stored' : 'auto'));
+  } catch (e) {}
+})();
+</script>
+</head>
+<body>
+
+<a class="skip" href="#input">목록 넣기로 바로 가기</a>
+
+<header class="topbar">
+  <div class="wrap topbar__inner">
+    <a class="brand" href="./" aria-label="Metafit 홈">
+      <span class="brand__mark" aria-hidden="true">MF</span>
+      <span class="brand__name"><b>Metafit</b><span>이관 목록 규격 판정</span></span>
+    </a>
+    <nav class="topnav" aria-label="주요 섹션">
+      <a href="#input">목록</a>
+      <a href="#scorecard">판정</a>
+      <a href="#grid">격자</a>
+      <a href="#records">레코드</a>
+      <a href="#fixes">할 일</a>
+      <a href="#report">보고서</a>
+      <a href="#method">규칙</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero__grid">
+    <div>
+      <p class="eyebrow">Metadata, one list</p>
+      <h1 id="hero-title">이관 목록이<br>규격에 맞는가</h1>
+      <p class="lede">이관할 기록물 목록을 그대로 넣으면 레코드마다 여덟 신호 — 필수 요소, 식별번호 형식과 중복, 생산일자, 제목, 공개여부와 사유, 보존기간, 언어와 문자, 중복 레코드 — 를 견주어 문제 레코드를 행 번호와 함께 가려냅니다. 고칠 자리는 셋으로 줄여 주고, 목록은 저장되지도 전송되지도 않습니다.</p>
+      <div class="cta-row">
+        <button class="btn" id="sample-busy" type="button">바로 판정하기</button>
+        <a class="btn ghost" href="#input">내 목록 넣기</a>
+        <a class="btn ghost" href="#method">판정 규칙</a>
+      </div>
+      <ul class="proof">
+        <li><b>8</b><span>판정 신호</span></li>
+        <li><b>9</b><span>점검 필드</span></li>
+        <li><b>100</b><span>점 만점</span></li>
+        <li><b>0</b><span>전송</span></li>
+      </ul>
+    </div>
+
+    <div class="specimen" aria-label="표본 이관 목록 판정 요약">
+      <div class="specimen__head">
+        <b>표본 · 한빛기록원 2026 이관</b>
+        <span>49레코드 · 필드 9</span>
+      </div>
+      <div class="specimen__body">
+        <div class="specimen__best">
+          <span class="grade">D</span>
+          <span class="specimen__num">61.8</span>
+          <span class="specimen__unit">/ 100<br>문제 레코드 28</span>
+        </div>
+        <ul class="axis-mini" aria-label="여덟 신호 가운데 넷">
+          <li data-on="0"><i></i>필수 요소</li>
+          <li data-on="0"><i></i>식별번호</li>
+          <li data-on="0"><i></i>생산일자</li>
+          <li data-on="1"><i></i>제목</li>
+        </ul>
+        <table class="mini">
+          <thead><tr><th>행</th><th>식별번호</th><th>문제</th></tr></thead>
+          <tbody>
+            <tr><td>18</td><td>—</td><td>식별번호</td></tr>
+            <tr><td>22</td><td>HB-2026-0140</td><td>중복 레코드</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="specimen__foot"><span>필수 누락 <b>3</b></span><span>중복 번호 <b>1</b></span><span>미래 날짜 <b>1</b></span></div>
+    </div>
+  </div>
+</section>
+
+<section id="input" class="sec" aria-labelledby="input-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">01 — 목록</p>
+      <h2 id="input-title">이관 목록을 그대로 넣으세요</h2>
+      <p class="sec__lede">한 행이 한 레코드입니다. 머리글 이름으로 열을 찾으므로 순서는 상관없습니다. 쉼표·탭을 모두 받고, 엑셀에서 복사한 표를 붙여넣어도 됩니다. 목록은 저장되지도 전송되지도 않습니다.</p>
+    </div>
+
+    <div class="panel">
+      <div class="panel__head">
+        <h3>이관 목록</h3>
+        <span class="panel__note" id="input-status">—</span>
+      </div>
+      <div class="toolbar">
+        <label class="file"><input type="file" id="file-input" accept=".csv,.tsv,.txt,text/csv,text/plain"><span>목록 파일 고르기</span></label>
+        <button class="btn small ghost" id="sample-busy-2" type="button">표본 — 손볼 곳이 많은 목록</button>
+        <button class="btn small ghost" id="sample-clean" type="button">표본 — 규격에 맞는 목록</button>
+        <div class="toolbar__right">
+          <button class="btn small" id="run-btn" type="button">판정하기</button>
+          <button class="btn small ghost" id="clear-btn" type="button">비우기</button>
+        </div>
+      </div>
+      <label class="visually-hidden" for="doc-text">이관 목록</label>
+      <textarea id="doc-text" cols="120" rows="12" spellcheck="false"></textarea>
+      <div class="toolbar toolbar--after">
+        <label class="field" for="prefix-input"><span>기관 접두어</span></label>
+        <input class="text-input narrow" id="prefix-input" type="text" value="HB" autocomplete="off" maxlength="6">
+        <label class="field" for="today-input"><span>기준일</span></label>
+        <input class="text-input narrow" id="today-input" type="date" value="2026-12-09">
+        <label class="field" for="scope-select"><span>미래 날짜</span></label>
+        <select class="text-input" id="scope-select">
+          <option value="flag">기준일 뒤 날짜를 표시</option>
+          <option value="ignore">표시하지 않음</option>
+        </select>
+      </div>
+      <p class="hint" id="input-hint">머리글 <code>기록물번호, 제목, 생산자, 생산일자, 보존기간, 공개여부, 공개사유, 언어, 매체</code> — 식별번호는 <code>HB-2026-0102</code> 꼴을 기대합니다. 기관 접두어가 다르면 낮은 지적으로 남깁니다.</p>
+    </div>
+  </div>
+</section>
+
+<section id="scorecard" class="sec sec--alt" aria-labelledby="score-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">02 — 판정</p>
+      <h2 id="score-title">어느 레코드부터 고칠까</h2>
+      <p class="sec__lede">점수는 여덟 신호의 합입니다. 점수와 별도로, 이 목록만으로는 판정할 수 없는 것(내용의 정확성, 실제 기록물과 목록의 일치)을 늘 함께 적습니다.</p>
+    </div>
+
+    <div class="score-grid">
+      <div class="panel score-panel">
+        <div class="panel__head"><h3>규격 정합 점수</h3><span class="panel__note" id="score-note">—</span></div>
+        <div class="score-big">
+          <span class="grade grade--lg" id="grade">—</span>
+          <span class="score-num" id="score">—</span>
+          <span class="score-unit">/ 100</span>
+        </div>
+        <div class="gate" id="gate">—</div>
+        <ul class="counts">
+          <li><b id="c-high">0</b><span>높음</span></li>
+          <li><b id="c-med">0</b><span>보통</span></li>
+          <li><b id="c-low">0</b><span>낮음</span></li>
+        </ul>
+      </div>
+
+      <div class="panel">
+        <div class="panel__head"><h3>여덟 신호</h3><span class="panel__note" id="axes-note">—</span></div>
+        <div class="axes" id="axis-bars"></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel__head">
+        <h3>발견한 것</h3>
+        <div class="segmented" role="group" aria-label="심각도 필터">
+          <button class="seg" data-sev="all" aria-pressed="true" type="button">전체</button>
+          <button class="seg" data-sev="high" aria-pressed="false" type="button">높음</button>
+          <button class="seg" data-sev="med" aria-pressed="false" type="button">보통</button>
+          <button class="seg" data-sev="low" aria-pressed="false" type="button">낮음</button>
+        </div>
+      </div>
+      <ul class="findings" id="findings" aria-live="polite"></ul>
+    </div>
+  </div>
+</section>
+
+<section id="grid" class="sec" aria-labelledby="grid-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">03 — 격자</p>
+      <h2 id="grid-title">레코드마다 어느 신호가 어긋났나</h2>
+      <p class="sec__lede">한 줄이 한 레코드, 한 칸이 한 신호입니다. 칸이 차 있으면 그 신호에서 문제가 나온 레코드이고, 오른쪽 숫자는 그 레코드에서 나온 문제 수입니다. 문제가 있는 레코드만 골라 볼 수 있습니다.</p>
+    </div>
+
+    <div class="panel">
+      <div class="panel__head">
+        <h3>신호 격자</h3>
+        <div class="toolbar__right">
+          <div class="segmented" role="group" aria-label="격자 범위">
+            <button class="seg2" data-scope="all" aria-pressed="true" type="button">전체 레코드</button>
+            <button class="seg2" data-scope="bad" aria-pressed="false" type="button">문제 레코드만</button>
+          </div>
+          <span class="panel__note" id="grid-note">—</span>
+        </div>
+      </div>
+      <div class="grid-wrap" id="signal-grid" aria-live="polite"></div>
+      <ul class="legend legend--keys" id="grid-legend"></ul>
+    </div>
+
+    <div class="score-grid">
+      <div class="panel">
+        <div class="panel__head"><h3>필드 채움</h3><span class="panel__note" id="field-note">—</span></div>
+        <div class="fbars" id="field-bars"></div>
+      </div>
+      <div class="panel">
+        <div class="panel__head"><h3>한눈에</h3><span class="panel__note">이 목록으로 아는 것</span></div>
+        <ul class="vc-kpis">
+          <li><b id="k-records">0</b><span>레코드</span></li>
+          <li><b id="k-fields">0</b><span>필드</span></li>
+          <li><b id="k-bad">0</b><span>문제 레코드</span></li>
+          <li><b id="k-dup">0</b><span>중복 번호</span></li>
+        </ul>
+        <p class="hint" id="k-note">—</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="records" class="sec sec--alt" aria-labelledby="records-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">04 — 레코드</p>
+      <h2 id="records-title">행 번호와 함께 남긴다</h2>
+      <p class="sec__lede">고칠 레코드를 스프레드시트 행 번호로 가리킵니다. 같은 번호가 둘이면 어느 쪽이 원본인지 사람이 정해야 하고, 이 도구는 둘 다 표시합니다.</p>
+    </div>
+    <div class="table-scroll">
+      <table class="grid" id="record-table">
+        <thead><tr><th>행</th><th>식별번호</th><th>제목</th><th>생산일자</th><th>문제 수</th><th>문제</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="hint" id="record-note">—</p>
+  </div>
+</section>
+
+<section id="fixes" class="sec" aria-labelledby="fixes-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">05 — 할 일</p>
+      <h2 id="fixes-title">이번 주에 할 세 가지</h2>
+      <p class="sec__lede">점수를 가장 많이 잃은 신호부터 정합니다. 고친 뒤 같은 목록을 다시 넣어 점수가 어떻게 움직이는지 남기세요.</p>
+    </div>
+    <div class="fixes" id="fix-cards"></div>
+    <div class="panel">
+      <div class="panel__head"><h3>확인 목록</h3><span class="panel__note" id="fix-note">—</span></div>
+      <ol class="report" id="fix-list"></ol>
+    </div>
+  </div>
+</section>
+
+<section id="report" class="sec sec--alt" aria-labelledby="report-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">06 — 보고서</p>
+      <h2 id="report-title">숫자에 조건을 붙여</h2>
+      <p class="sec__lede">문장마다 그 숫자가 나온 조건(레코드 수·기준일·접두어·규칙 버전)을 함께 적습니다. 이 보고서는 기록물의 내용을 판정하지 않고, 목록에서 확인할 자리만 남깁니다.</p>
+    </div>
+    <div class="panel">
+      <ol class="report" id="report-body"></ol>
+      <div class="toolbar">
+        <button class="btn small ghost" id="copy-report" type="button">문장 복사</button>
+        <button class="btn small ghost" id="export-md" type="button">Markdown 저장</button>
+        <button class="btn small ghost" id="export-csv" type="button">CSV 저장</button>
+        <button class="btn small ghost" id="print-report" type="button">인쇄 · PDF</button>
+      </div>
+      <p class="hint" id="report-status" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section id="method" class="sec" aria-labelledby="method-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">07 — 규칙</p>
+      <h2 id="method-title">무엇을 세고, 무엇은 세지 않는가</h2>
+    </div>
+
+    <div class="method">
+      <div class="mcard">
+        <span class="mnum">RULE 1</span>
+        <h3>규격과 내용을 가른다</h3>
+        <p>이 도구는 목록의 형식만 봅니다 — 필수 칸이 찼는지, 번호가 정해진 꼴인지, 날짜가 달력에 있는지, 비공개에 사유가 붙었는지. 기록물의 내용이 제목과 맞는지, 실제 기록물과 목록이 같은지는 보지 못하며 그 사실을 보고서에 적습니다.</p>
+      </div>
+      <div class="mcard">
+        <span class="mnum">RULE 2</span>
+        <h3>기준값은 이 도구의 것</h3>
+        <p>식별번호 꼴(접두어-연도-일련번호), 제목 6자 이상, 공개 사유 코드 여덟 가지, 중복 레코드 판정(제목·생산자·날짜·보존기간이 모두 같음)은 법령이 아니라 이 도구가 정한 실무 기준입니다. 기관 규격이 다르면 그 규격에 맞춰 읽으세요.</p>
+      </div>
+      <div class="mcard">
+        <span class="mnum">RULE 3</span>
+        <h3>목록은 남지 않는다</h3>
+        <p>붙여넣은 목록은 브라우저 안에서만 읽고, 판정이 끝나면 아무것도 저장하지 않습니다. 내려받는 보고서·CSV는 사용자가 직접 저장할 때만 만들어집니다. 표본은 모두 가상 기관의 가상 기록물입니다.</p>
+      </div>
+    </div>
+
+    <div class="note">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1d3b34" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+      <p>레코드가 10건보다 적으면 한 건의 무게가 커져 점수가 크게 움직입니다. 공개여부 칸이 없으면 사유도 판정하지 않고, 필수 칸이 통째로 없으면 그 사실을 높은 지적으로 남깁니다. 제목의 뜻, 기록물의 실제 상태, 내용의 정확성은 이 도구가 보지 못합니다.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <strong>Metafit</strong>
+        <p>이관 목록의 메타데이터를 여덟 신호로 점검해 문제 레코드를 행 번호와 함께 가려내는 정적 페이지입니다. 목록을 저장하거나 어디로 보내지 않습니다.</p>
+      </div>
+      <nav class="foot-links" aria-label="바닥글 링크">
+        <a href="https://github.com/changgi/metafit">GitHub 저장소</a>
+        <a href="https://github.com/changgi/metafit/blob/main/README.md">사용 안내</a>
+        <a href="https://github.com/changgi/metafit/blob/main/LICENSE">MIT 라이선스</a>
+        <a href="#method">판정 기준</a>
+        <a href="https://changgi.archives.ai.kr/">만든 사람</a>
+      </nav>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 송창기 · MIT License · 개인정보 처리 없음(no server)</span>
+      <span>버전 <code>v1.0.0</code> · 외부 CDN 0 · 정적 페이지</span>
+    </div>
+  </div>
+</footer>
+
+<noscript>
+  <p style="padding:16px;background:#f8e7dd;color:#6f2f10">이 도구는 브라우저에서 목록을 셉니다. JavaScript를 켜 주세요.</p>
+</noscript>
+
+<script type="module" src="assets/app.js?v=20261209a"></script>
+</body>
+</html>

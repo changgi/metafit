@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Metafit">
+<rect width="64" height="64" rx="13" fill="#22304d"/>
+<g fill="#cfdcd2">
+<rect x="12" y="13" width="10" height="10" rx="2"/><rect x="27" y="13" width="10" height="10" rx="2"/><rect x="42" y="13" width="10" height="10" rx="2"/>
+<rect x="12" y="27" width="10" height="10" rx="2"/><rect x="42" y="27" width="10" height="10" rx="2"/>
+<rect x="12" y="41" width="10" height="10" rx="2"/><rect x="27" y="41" width="10" height="10" rx="2"/>
+</g>
+<rect x="27" y="27" width="10" height="10" rx="2" fill="#c45c3a"/>
+<rect x="42" y="41" width="10" height="10" rx="2" fill="#3f7a66"/>
+</svg>

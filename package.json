@@ -1,0 +1,16 @@
+{
+  "name": "metafit",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Metafit — 이관 목록의 메타데이터를 여덟 신호로 점검해 문제 레코드를 행 번호와 함께 가려낸다 (정적 페이지, 전송 0)",
+  "license": "MIT",
+  "scripts": {
+    "test": "vitest run --pool=forks",
+    "e2e": "python3 scripts/e2e_check.py",
+    "check": "python3 harness/check.py"
+  },
+  "devDependencies": {
+    "vitest": "^2.1.9"
+  }
+}
